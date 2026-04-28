@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Phishing Hybrid Analysis Flow">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1200">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="input" value="User Input&#xa;(1 Email / 2 SMS-Chat / 3 URL + Snippet)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="140" width="320" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gemini" value="Gemini API&#xa;(Prompted as Cybersecurity Analyst)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="300" width="290" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="geminiout" value="Gemini Output&#xa;- JSON-style verdict&#xa;- risk score&#xa;- red flags&#xa;- explanation&#xa;- user advice" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="290" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mlmodel" value="Machine Learning Model&#xa;- TF-IDF vectorizer&#xa;- Logistic Regression model&#xa;- trained phishing classifier" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="300" width="290" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mlout" value="ML Output&#xa;- PHISHING / SAFE verdict&#xa;- confidence score" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="450" width="290" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sentiment" value="Sentiment Analysis&#xa;(NLTK VADER)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="300" width="250" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sentout" value="Sentiment Output&#xa;- compound score&#xa;- tone signal only&#xa;- not final phishing decision" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="450" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="display" value="Display All Results&#xa;(No automatic OR decision)&#xa;Human reviews outputs side-by-side" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="650" width="340" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="interpret" value="Human Interpretation&#xa;- compare Gemini reasoning&#xa;- compare ML prediction&#xa;- consider sentiment limitations" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="820" width="300" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end" value="End" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="990" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" edge="1" parent="1" source="start" target="input"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input" target="gemini"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="input" target="mlmodel"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="input" target="sentiment"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="gemini" target="geminiout"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="mlmodel" target="mlout"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sentiment" target="sentout"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="geminiout" target="display"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="mlout" target="display"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="sentout" target="display"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="display" target="interpret"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="interpret" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
